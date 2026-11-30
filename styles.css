@@ -7,18 +7,17 @@
 header{background:var(--green);color:var(--cream);max-width:none}header .wordmark{color:#00d8ed}header .nav-cta{border-color:#bfcbd8}header a:hover{color:#00d8ed}.release{background-color:var(--green)}.release h2 em{color:#00d8ed}.hero-star{color:#9eabbc}.reading-card>span{color:#00d8ed}
 
 /* A two-door welcome, with direct links that work without JavaScript. */
-.welcome{min-height:100svh;display:flex;flex-direction:column;background:var(--cream)}
-.welcome-introduction{max-width:760px;margin:0 auto;padding:28px 24px 24px;text-align:center}
+.welcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);background:var(--cream)}
+.welcome-introduction{align-self:center;max-width:760px;margin:0 auto;padding:clamp(22px,3vw,42px) clamp(14px,2.5vw,32px);text-align:center}
 .welcome-introduction p{margin-bottom:12px}
 .welcome-introduction-title{font:500 clamp(25px,3.5vw,38px)/1.2 'EB Garamond',Georgia,serif}
-.welcome-options{flex:1;display:grid;grid-template-columns:1fr 1fr}
 .welcome-option{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:38px 24px 46px;text-decoration:none;position:relative;transition:filter .2s}
 .welcome-adults{background:#9bbfe0;color:var(--ink)}
-.welcome-kids{background:#9bbfe0;color:var(--ink);border-right:8px solid #003580}
+.welcome-kids{background:#9bbfe0;color:var(--ink)}
 .welcome-symbol{font:110px/1 'EB Garamond',Georgia,serif;color:var(--gold);height:135px;display:flex;align-items:center}
 .welcome-picture{height:135px;width:170px;object-fit:cover;object-position:center;border-radius:80px 80px 5px 5px;margin-bottom:0}
 .welcome-option .eyebrow{margin:24px 0 14px;font-size:10px}
-.welcome-option h2{font-size:clamp(48px,5.5vw,80px);margin-bottom:18px}
+.welcome-option h2{font-size:clamp(32px,3.8vw,64px);margin-bottom:18px}
 .welcome-option p{font-size:14px;margin-bottom:25px;max-width:350px}
 .welcome-action{display:inline-flex;align-items:center;gap:35px;border-bottom:1px solid currentColor;padding:0 0 8px;font-size:13px;font-weight:700}
 .welcome-action>span{transition:transform .2s}
@@ -28,15 +27,15 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
 .welcome-adults .welcome-symbol{color:var(--ink)}
 .welcome-adults:focus-visible{outline-color:var(--ink)}
 @media(max-width:720px){
- .welcome-introduction{padding:22px 18px 18px}
+ .welcome-introduction{align-self:start;padding:22px clamp(7px,2vw,14px)}
+ .welcome-introduction p:not(.welcome-introduction-title){font-size:clamp(.8125rem,2.2vw,1rem)}
+ .welcome-introduction-title{font-size:clamp(1.0625rem,3.5vw,1.5625rem)}
  .welcome-introduction p:last-child{font-size:14px;line-height:1.55}
- .welcome-options{grid-template-columns:1fr}
- .welcome-kids{border-right:0;border-bottom:8px solid #003580}
- .welcome-option{padding:28px 20px 32px}
+ .welcome-option{padding:22px clamp(5px,2vw,14px) 28px;overflow-wrap:anywhere}
  .welcome-symbol{height:75px;font-size:75px}
- .welcome-picture{height:85px;width:110px}
+ .welcome-picture{height:85px;width:110px;max-width:100%}
  .welcome-option .eyebrow{margin-top:16px}
- .welcome-option h2{font-size:50px;margin-bottom:14px}
+ .welcome-option h2{font-size:clamp(1.0625rem,4vw,1.875rem);margin-bottom:14px}
  .welcome-option p{margin-bottom:18px}
 }
 
@@ -248,9 +247,7 @@ footer>.footer-copyright{
 .kids-panel ol li{margin-bottom:12px}
 @media(max-width:720px){
  body{font-size:15px}
- .welcome-option h2{font-size:clamp(40px,14vw,50px)}
  .welcome-option p{font-size:13px}
- .welcome-picture{max-width:150px}
  .parents-entry{padding:30px 16px 45px}
  .birth-year-picker{padding:18px 14px}
  .birth-year-picker .button,.birth-year-picker .age-kids-link{width:min(180px,100%)!important}
