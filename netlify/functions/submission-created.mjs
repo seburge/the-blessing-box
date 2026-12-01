@@ -30,7 +30,8 @@ const forms = new Map([
     subject: 'Blessing Box Adventure Request',
     fields: [
       ['adventure-count', 'Number of Blessing Box Adventures', 1],
-      ...adultFields
+      ['adult-full-name', 'Adult’s full name', 80],
+      adultEmailField
     ]
   }],
   ['blessing-box-for-others', {

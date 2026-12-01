@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#294381">
 <title>For Parents &amp; Other Adults | The Blessing Box</title>
-<link rel="stylesheet" href="styles.css?v=parents-shop-cards-3&amp;layout=wide-1">
+<link rel="stylesheet" href="styles.css?v=parents-shop-cards-6&amp;layout=wide-1">
 <script src="script.js?v=parents-events-1" defer></script>
-<script src="christmas-wish.js?v=from-santa-1" defer></script>
+<script src="christmas-wish.js?v=request-quantity-1" defer></script>
 </head>
 <body class="helpers-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -186,9 +186,30 @@
 <h2 id="parents-merch-heading">Shop Books &amp; Gifts</h2>
 <div class="book-description" style="max-width:960px;margin-inline:auto;text-align:left">
 <ul class="merch-cards">
-  <li><a href="#parents-book-heading"><img src="assets/blessing-box-front-cover.webp" alt="" width="800" height="1246"><span>The Blessing Box Book</span><span class="merch-card-price">144-page paperback book</span><span class="merch-card-price">$14.99 (plus tax and shipping) via Amazon</span></a></li>
-  <li><a href="#parents-adventure-title"><img src="assets/blessing-box-adventure.jpg" alt="" width="1122" height="1402"><span>The Blessing Box Adventure</span><span class="merch-card-price">The Blessing Box paperback book and an eight-inch stuffed black-and-white puppy with a blue velvet collar and a "BB" tag</span><span class="merch-card-price">$25.00 (plus tax and shipping)</span></a></li>
-  <li><a href="#parents-experience-title"><img src="assets/blessing-box-experience-ad.jpg" alt="" width="1448" height="1086"><span>The Blessing Box Experience</span><span class="merch-card-price">Sturdy cardboard Blessing Box, three sheets of silver writing paper, one sapphire-blue envelope, and one metallic-silver envelope seal</span><span class="merch-card-price">$25.00 (plus tax and shipping)</span></a></li>
+  <li>
+    <a class="merch-card-link" href="#parents-book-heading"><img class="merch-card-image" src="assets/blessing-box-front-cover.webp" alt="" width="800" height="1246"><span>The Blessing Box Book</span></a>
+    <p>Paperback</p>
+    <p>$14.99</p>
+    <p>Plus tax and shipping via Amazon</p>
+    <a class="merch-card-action" href="https://www.amazon.com/Blessing-Box-Liv-Fuller/dp/B0HRDJPKF9?maas=maas_adg_A5EA21D7D8D7C2DD3DE11F22651E0955_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" aria-label="Buy on Amazon: The Blessing Box"><img src="assets/buy-on-amazon.png" width="182" height="43" alt="Buy on Amazon"></a>
+  </li>
+  <li>
+    <a class="merch-card-link" href="#parents-adventure-title"><img class="merch-card-image" src="assets/blessing-box-adventure.jpg" alt="" width="1122" height="1402"><span>The Blessing Box Adventure</span></a>
+    <p>Paperback + plush puppy</p>
+    <p>$25</p>
+    <p>Plus tax and shipping</p>
+    <p>Request online; we’ll confirm availability</p>
+    <a class="button green merch-card-action" href="#parents-adventure-request">Request the Adventure</a>
+  </li>
+  <li>
+    <a class="merch-card-link" href="#parents-experience-title"><img class="merch-card-image" src="assets/blessing-box-experience-ad.jpg" alt="" width="1448" height="1086"><span>The Blessing Box Experience</span></a>
+    <p>Keepsake box + letter-writing kit</p>
+    <p>$25</p>
+    <p>Book sold separately</p>
+    <p>Plus tax and shipping</p>
+    <p>Request online; we’ll confirm availability</p>
+    <a class="button green merch-card-action" href="#parents-santa-heading">Request the Experience</a>
+  </li>
 </ul>
 <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
 <section id="parents-meet-book" aria-labelledby="parents-book-heading">
@@ -200,7 +221,6 @@
 <p>When an unexpected accident forces Hugh to confront a life-or-death decision, he may have to sacrifice everything he has worked so hard for.</p>
 <p>And if that happens, Santa’s elves fear that Santa may never come down a chimney again.</p>
 <p>Come with Hugh on this magical adventure about friendship, the courage to be your true self, and the amazing discovery that sometimes the greatest gifts are the ones we give from the heart.</p>
-<div style="display:flex;justify-content:center"><a href="https://www.amazon.com/Blessing-Box-Liv-Fuller/dp/B0HRDJPKF9?maas=maas_adg_A5EA21D7D8D7C2DD3DE11F22651E0955_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" aria-label="Buy on Amazon: The Blessing Box"><img src="assets/buy-on-amazon.png" width="182" height="43" alt="Buy on Amazon"></a></div>
 <section class="feature"><h3>Read Chapter Two</h3><p>Read “A Stinky Afternoon,” Chapter Two of <em>The Blessing Box</em>.</p>
 <div class="kids-book-actions" style="margin-top:1rem">
 <a class="button green" href="chapter-two.html">Read Chapter Two</a>
@@ -222,9 +242,7 @@
 <div class="wish-field"><label for="adventure-count">How many Blessing Box Adventures do you want?</label><input id="adventure-count" name="adventure-count" type="number" min="1" max="4" step="1" inputmode="numeric" required></div>
 <div class="wish-field"><label for="adventure-adult-name">Adult’s full name</label><input id="adventure-adult-name" name="adult-full-name" type="text" maxlength="80" required></div>
 <div class="wish-field"><label for="adventure-adult-email">Adult’s email address</label><input id="adventure-adult-email" name="email" type="email" maxlength="254" required></div>
-<div class="wish-field"><label for="adventure-adult-address">Adult’s mailing address</label><textarea id="adventure-adult-address" name="adult-mailing-address" rows="4" maxlength="2000" required></textarea></div>
-<div class="wish-field"><label for="adventure-adult-phone">Adult’s phone number</label><input id="adventure-adult-phone" name="adult-phone" type="tel" maxlength="30" required></div>
-<p>We’ll email a copy of this request to the adult address you entered.</p>
+<p>We’ll email you to confirm availability and your total with tax and shipping.</p>
 <button class="button green" type="submit">Send my request</button>
 </form>
   </section>
@@ -253,11 +271,12 @@
 <p>Our first Christmas supply is limited. Submit a request and we’ll reply to confirm availability. You can also shop in person at one of our upcoming markets. <a href="#parents-events-heading">See upcoming events</a>.</p>
 <h4 id="parents-santa-heading">Request a Blessing Box Experience</h4>
 <form class="christmas-wish-form">
+<div class="wish-field"><label for="experience-quantity">How many Blessing Box Experiences do you want?</label><input id="experience-quantity" name="experience-count" type="number" min="1" max="4" step="1" inputmode="numeric" required></div>
 <fieldset id="blessing-box-source" class="blessing-box-source" style="max-width:960px;margin:20px auto;text-align:left">
 <legend style="text-align:left">Who wants to give the child <em>The Blessing Box Experience</em>? (choose one)</legend>
 <label><input type="radio" name="blessing-box-source" value="Santa" required> Santa</label>
 <label><input type="radio" name="blessing-box-source" value="Someone other than Santa" required> Someone other than Santa</label>
-<button class="button green" type="submit">Submit</button>
+<button class="button green" type="submit">Continue</button>
 </fieldset>
 </form>
 </section>

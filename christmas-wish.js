@@ -1,3 +1,7 @@
+const experienceCount = document.querySelector('input[name="experience-count"]');
+const requestedQuantity = new URLSearchParams(window.location.search).get('quantity');
+if (experienceCount && requestedQuantity !== null) experienceCount.value = requestedQuantity;
+
 for (const wishForm of document.querySelectorAll('.christmas-wish-form, form[name="reader-feedback"]')) {
   const submitButton = wishForm.querySelector('button[type="submit"]');
   let wishStatus = wishForm.querySelector('.wish-status') || wishForm.nextElementSibling;
@@ -16,8 +20,10 @@ for (const wishForm of document.querySelectorAll('.christmas-wish-form, form[nam
       event.preventDefault();
       if (!wishForm.reportValidity()) return;
       const sourceChoice = wishForm.querySelector('input[type="radio"][name="blessing-box-source"]:checked');
-      if (sourceChoice?.value === 'Santa') window.location.assign('from-santa.html');
-      if (sourceChoice?.value === 'Someone other than Santa') window.location.assign('for-others.html');
+      const quantity = wishForm.querySelector('input[name="experience-count"]').value;
+      const query = new URLSearchParams({ quantity });
+      if (sourceChoice?.value === 'Santa') window.location.assign(`from-santa.html?${query}`);
+      if (sourceChoice?.value === 'Someone other than Santa') window.location.assign(`for-others.html?${query}`);
     });
   }
 

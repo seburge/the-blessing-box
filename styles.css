@@ -8,15 +8,32 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
 
 /* A two-door welcome, with direct links that work without JavaScript. */
 .welcome{min-height:100svh;display:flex;flex-direction:column;background:var(--cream)}
-.welcome-introduction{width:100%;margin:0 auto;padding:28px 24px 24px;text-align:center}
+.welcome-introduction{width:100%;margin:0 auto;padding:22px 24px;text-align:center}
 .welcome-introduction p{margin-bottom:12px}
 .welcome-introduction-title{max-width:760px;margin-left:auto;margin-right:auto}
 .welcome-introduction-title{font:500 clamp(25px,3.5vw,38px)/1.2 'EB Garamond',Georgia,serif}
-.welcome-introduction-content{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,760px) minmax(200px,1fr);gap:24px;align-items:center}
-.welcome-introduction-copy p:not(.welcome-introduction-title){font-size:clamp(20px,2.2vw,26px);line-height:1.55;margin:0}
-.welcome-introduction-actions{display:flex;flex-direction:column;gap:12px;justify-self:end;max-width:100%}
-.welcome-introduction-actions .button{justify-content:center;text-align:center;font-size:16px;padding:20px 16px}
-.welcome-book-cover{width:170px;height:auto}
+.welcome-introduction-content{display:grid;grid-template-columns:150px minmax(0,760px);gap:24px;align-items:center;justify-content:center}
+.welcome-introduction-copy p:not(.welcome-introduction-title){font-size:clamp(18px,2vw,23px);line-height:1.4;margin:0}
+.welcome-introduction-copy p:not(.welcome-introduction-title)+p:not(.welcome-introduction-title){margin-top:12px}
+.welcome-introduction-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+.welcome-introduction-actions .button{justify-content:center;text-align:center;font-size:16px;padding:14px 18px}
+.welcome-market{overflow:hidden;margin-top:12px;padding:8px 0;background:var(--green);color:var(--cream)}
+.welcome-market-track{display:flex;width:max-content;min-width:200%;animation:welcome-market-scroll 24s linear infinite}
+.welcome-market-item{flex:0 0 50%;min-width:max-content;padding:0 24px;text-align:left}
+.welcome-market-link{white-space:nowrap;font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.4}
+.welcome-market:hover .welcome-market-track{animation-play-state:paused}
+.welcome-market:focus-within .welcome-market-track{animation:none;transform:none;width:100%;min-width:0}
+.welcome-market:focus-within .welcome-market-item{flex:0 0 100%;min-width:0;text-align:center}
+.welcome-market:focus-within .welcome-market-item[aria-hidden="true"]{display:none}
+.welcome-market:focus-within .welcome-market-link{white-space:normal}
+@keyframes welcome-market-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+ .welcome-market-track{animation:none;transform:none;width:100%;min-width:0}
+ .welcome-market-item{flex:0 0 100%;min-width:0;text-align:center}
+ .welcome-market-item[aria-hidden="true"]{display:none}
+ .welcome-market-link{white-space:normal}
+}
+.welcome-book-cover{width:150px;height:auto}
 .welcome-options{flex:1;display:grid;grid-template-columns:1fr 1fr}
 .welcome-option{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:38px 24px 46px;text-decoration:none;position:relative;transition:filter .2s}
 .welcome-adults{background:#9bbfe0;color:var(--ink)}
@@ -35,9 +52,12 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
 .welcome-adults:focus-visible{outline-color:var(--ink)}
 @media(max-width:720px){
  .welcome-introduction{padding:22px 18px 18px}
- .welcome-introduction-content{grid-template-columns:1fr 1fr;gap:16px}
- .welcome-introduction-copy{grid-column:1/-1;grid-row:1}
- .welcome-introduction-actions .button{padding:14px 12px}
+ .welcome-introduction-content{grid-template-columns:85px minmax(0,1fr);gap:12px}
+ .welcome-introduction-title{font-size:clamp(22px,6vw,30px)}
+ .welcome-introduction-copy p:not(.welcome-introduction-title){font-size:16px}
+ .welcome-introduction-actions{gap:8px;margin-top:12px}
+ .welcome-introduction-actions .button{font-size:13px;padding:12px}
+ .welcome-book-cover{width:85px}
  .welcome-options{grid-template-columns:1fr}
  .welcome-kids{border-right:0;border-bottom:8px solid #003580}
  .welcome-option{padding:28px 20px 32px}
@@ -72,6 +92,7 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
 @media(max-width:720px){.evergreen-garland img{width:900px;min-width:100%;margin-left:50%;transform:translateX(-50%)} }
 
 .home-banner{display:block;width:100%;height:auto}
+.home-page .home-banner{height:min(18.96vw,190px);object-fit:contain;background:#003580}
 
 .welcome-adults-picture{width:270px;max-width:100%;object-fit:contain;border-radius:5px}
 @media(max-width:720px){.welcome-adults-picture{width:170px}}
@@ -98,10 +119,13 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
 
 .kids-panel .books-page-cover{display:block;width:240px;max-width:100%;height:auto;margin:24px auto}
 .merch-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:16px;list-style:none;padding:0;margin:0}
-.merch-cards a{display:flex;height:100%;flex-direction:column;align-items:center;gap:14px;padding:18px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;text-align:center;text-decoration:none;font-weight:700;line-height:1.35}
-.merch-cards a:hover{background:#edf5f6}
-.merch-cards img{width:100%;height:150px;object-fit:cover}
-.merch-card-price{font-size:14px;font-weight:400}
+.merch-cards li{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;text-align:center;line-height:1.35}
+.merch-card-link{display:flex;width:100%;flex-direction:column;align-items:center;gap:14px;text-decoration:none;font-weight:700}
+.merch-card-link:hover{text-decoration:underline}
+.merch-cards .merch-card-image{width:100%;height:220px;object-fit:contain}
+.merch-cards p{margin:0;font-size:14px}
+.merch-card-action{display:flex;width:182px;max-width:100%;height:43px;align-items:center;justify-content:center;margin-top:auto}
+.merch-cards .button{padding:8px 10px}
 @media(max-width:600px){.merch-cards{grid-template-columns:1fr}}
 .kids-panel .book-buy-button{display:inline-block;margin-bottom:24px}
 .kids-panel .book-buy-button img{display:block;max-width:100%;height:auto}

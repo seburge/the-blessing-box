@@ -27,6 +27,13 @@ if (ideaButton) ideaButton.addEventListener('click', () => {
   document.querySelector('#kindness-idea').textContent = ideas[ideaIndex];
 });
 
+const welcomeMarket = document.querySelector('.welcome-market');
+if (welcomeMarket) {
+  const now = Date.now();
+  welcomeMarket.hidden = now < Date.parse('2026-11-30T00:00:00-05:00')
+    || now >= Date.parse('2026-12-04T21:00:00-05:00');
+}
+
 // Reveal the rest of the homepage when a visitor follows a section link.
 const siteContent = document.querySelector('#site-content');
 if (siteContent) {
