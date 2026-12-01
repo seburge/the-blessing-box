@@ -17,8 +17,16 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
 .welcome-introduction-copy p:not(.welcome-introduction-title)+p:not(.welcome-introduction-title){margin-top:12px}
 .welcome-introduction-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
 .welcome-introduction-actions .button{justify-content:center;text-align:center;font-size:16px;padding:14px 18px}
-.welcome-market{margin-top:12px;padding:10px 16px;background:var(--green);color:var(--cream);text-align:center}
-.welcome-market-link{font-size:clamp(16px,1.8vw,22px);font-weight:700;line-height:1.4}
+.welcome-market{overflow:hidden;margin-top:12px;padding:10px 16px;background:var(--green);color:var(--cream);text-align:left}
+.welcome-market-link{display:inline-block;white-space:nowrap;font-size:clamp(16px,1.8vw,22px);font-weight:700;line-height:1.4;animation:welcome-market-scroll 24s linear -12s infinite}
+.welcome-market:hover .welcome-market-link{animation-play-state:paused}
+.welcome-market:focus-within{text-align:center}
+.welcome-market:focus-within .welcome-market-link{animation:none;white-space:normal}
+@keyframes welcome-market-scroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){
+ .welcome-market{text-align:center}
+ .welcome-market-link{animation:none;white-space:normal}
+}
 .welcome-book-cover{width:150px;height:auto}
 .welcome-options{flex:1;display:grid;grid-template-columns:1fr 1fr}
 .welcome-option{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:38px 24px 46px;text-decoration:none;position:relative;transition:filter .2s}
@@ -37,13 +45,13 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
 .welcome-adults .welcome-symbol{color:var(--ink)}
 .welcome-adults:focus-visible{outline-color:var(--ink)}
 @media(max-width:720px){
- .welcome-introduction{padding:22px 18px 18px}
- .welcome-introduction-content{grid-template-columns:85px minmax(0,1fr);gap:12px}
- .welcome-introduction-title{font-size:clamp(22px,6vw,30px)}
+ .welcome-introduction{padding:24px 18px 18px}
+ .welcome-introduction-content{grid-template-columns:minmax(0,560px);gap:16px}
+ .welcome-introduction-title{font-size:clamp(24px,6vw,30px);text-wrap:balance}
  .welcome-introduction-copy p:not(.welcome-introduction-title){font-size:16px}
- .welcome-introduction-actions{gap:8px;margin-top:12px}
- .welcome-introduction-actions .button{font-size:13px;padding:12px}
- .welcome-book-cover{width:85px}
+ .welcome-introduction-actions{gap:8px;margin-top:16px}
+ .welcome-introduction-actions .button{font-size:14px;padding:12px 16px}
+ .welcome-book-cover{width:110px;margin:auto}
  .welcome-options{grid-template-columns:1fr}
  .welcome-kids{border-right:0;border-bottom:8px solid #003580}
  .welcome-option{padding:28px 20px 32px}
@@ -52,6 +60,9 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
  .welcome-option .eyebrow{margin-top:16px}
  .welcome-option h2{font-size:50px;margin-bottom:14px}
  .welcome-option p{margin-bottom:18px}
+}
+@media(max-width:480px){
+ .welcome-introduction-actions{display:grid;grid-template-columns:1fr;max-width:300px;margin-left:auto;margin-right:auto}
 }
 
 [hidden]{display:none!important}
