@@ -1,11 +1,15 @@
 const santaEmail = 'santa@theblessingbox.com';
 const adultEmailField = ['email', 'Adult’s email address', 254];
-const kitFields = [
-  ['experience-count', 'Number of Blessing Box Experiences', 1],
+const adultFields = [
   ['adult-full-name', 'Adult’s full name', 80],
   adultEmailField,
   ['adult-mailing-address', 'Adult’s mailing address', 2000],
   ['adult-phone', 'Adult’s phone number', 30]
+];
+
+const kitFields = [
+  ['experience-count', 'Number of Blessing Box Experiences', 1],
+  ...adultFields
 ];
 
 const forms = new Map([
@@ -21,6 +25,13 @@ const forms = new Map([
   ['christmas-wish-from-santa', {
     subject: 'Blessing Box Experience Request from Santa',
     fields: kitFields
+  }],
+  ['blessing-box-adventure', {
+    subject: 'Blessing Box Adventure Request',
+    fields: [
+      ['adventure-count', 'Number of Blessing Box Adventures', 1],
+      ...adultFields
+    ]
   }],
   ['blessing-box-for-others', {
     subject: 'Blessing Box Experience Request from Someone Other Than Santa',
@@ -53,6 +64,9 @@ export default async function handleSubmission(request) {
   }
   if (data['experience-count'] && !/^[1-4]$/.test(data['experience-count'].trim())) {
     throw new Error(`Invalid kit quantity in ${formName}`);
+  }
+  if (formName === 'blessing-box-adventure' && !/^[1-4]$/.test(data['adventure-count'].trim())) {
+    throw new Error('Invalid Adventure quantity');
   }
   if (formName === 'christmas-wish') rows.push(['Adult permission to send the wish', 'Confirmed']);
   if (!/^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(email)) {

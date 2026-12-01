@@ -134,7 +134,6 @@ if (kidsTabs) {
     const buyButton = overviewBuyLink.firstElementChild;
     const inlineBuyLinks = {
       '#parents-about': overviewBuyLink,
-      '#parents-meet-book': document.getElementById('parents-book-buy-link'),
       '#parents-readers': document.getElementById('parents-readers-buy-link')
     };
     const updateParentsBuyLink = () => {
@@ -142,7 +141,6 @@ if (kidsTabs) {
       const hiddenTabs = [
         '#parents-meet-author',
         '#parents-meet-illustrator',
-        '#parents-ask-santa',
         '#parents-faq',
         '#parents-merch'
       ];
