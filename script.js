@@ -29,9 +29,23 @@ if (ideaButton) ideaButton.addEventListener('click', () => {
 
 const welcomeMarket = document.querySelector('.welcome-market');
 if (welcomeMarket) {
-  const now = Date.now();
-  welcomeMarket.hidden = now < Date.parse('2026-11-30T00:00:00-05:00')
-    || now >= Date.parse('2026-12-04T21:00:00-05:00');
+  const announcements = [...welcomeMarket.querySelectorAll('[data-start][data-end]')];
+  const updateMarket = () => {
+    const now = Date.now();
+    const nextChanges = [];
+    announcements.forEach(announcement => {
+      const start = Date.parse(announcement.dataset.start);
+      const end = Date.parse(announcement.dataset.end);
+      announcement.hidden = now < start || now >= end;
+      if (start > now) nextChanges.push(start);
+      if (end > now) nextChanges.push(end);
+    });
+    welcomeMarket.hidden = announcements.every(announcement => announcement.hidden);
+    if (nextChanges.length) {
+      setTimeout(updateMarket, Math.min(Math.min(...nextChanges) - now, 2147483647));
+    }
+  };
+  updateMarket();
 }
 
 // Reveal the rest of the homepage when a visitor follows a section link.

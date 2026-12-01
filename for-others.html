@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#294381">
 <title>For Someone Other Than Santa | The Blessing Box</title>
 <link rel="stylesheet" href="styles.css?v=for-others-1&amp;footer=2&amp;layout=wide-1">
-<script src="christmas-wish.js?v=request-quantity-1" defer></script>
+<script src="christmas-wish.js?v=experience-one-form-1" defer></script>
 </head>
 <body class="helpers-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,9 +23,8 @@
 <div class="wish-field"><label for="experience-count">How many Blessing Box Experiences do you want?</label><input id="experience-count" name="experience-count" type="number" min="1" max="4" step="1" inputmode="numeric" required></div>
 <div class="wish-field"><label for="adult-name">Adult’s full name</label><input id="adult-name" name="adult-full-name" type="text" maxlength="80" required></div>
 <div class="wish-field"><label for="adult-email">Adult’s email address</label><input id="adult-email" name="email" type="email" maxlength="254" required></div>
-<div class="wish-field"><label for="adult-address">Adult’s mailing address</label><textarea id="adult-address" name="adult-mailing-address" rows="4" maxlength="2000" required></textarea></div>
-<div class="wish-field"><label for="adult-phone">Adult’s phone number</label><input id="adult-phone" name="adult-phone" type="tel" maxlength="30" required></div>
-<p>We’ll email a copy of this request to the adult address you entered.</p>
+<div class="wish-field"><label for="postal-code">ZIP or postal code (optional, for a shipping estimate)</label><input id="postal-code" name="postal-code" type="text" maxlength="20" autocomplete="postal-code"></div>
+<p>We’ll email you to confirm availability and your total with tax and shipping.</p>
 <button class="button green" type="submit">Send my request</button>
 </form>
 <p class="wish-status" role="status" aria-live="polite"></p>

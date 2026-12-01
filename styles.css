@@ -17,22 +17,8 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
 .welcome-introduction-copy p:not(.welcome-introduction-title)+p:not(.welcome-introduction-title){margin-top:12px}
 .welcome-introduction-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
 .welcome-introduction-actions .button{justify-content:center;text-align:center;font-size:16px;padding:14px 18px}
-.welcome-market{overflow:hidden;margin-top:12px;padding:8px 0;background:var(--green);color:var(--cream)}
-.welcome-market-track{display:flex;width:max-content;min-width:200%;animation:welcome-market-scroll 24s linear infinite}
-.welcome-market-item{flex:0 0 50%;min-width:max-content;padding:0 24px;text-align:left}
-.welcome-market-link{white-space:nowrap;font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.4}
-.welcome-market:hover .welcome-market-track{animation-play-state:paused}
-.welcome-market:focus-within .welcome-market-track{animation:none;transform:none;width:100%;min-width:0}
-.welcome-market:focus-within .welcome-market-item{flex:0 0 100%;min-width:0;text-align:center}
-.welcome-market:focus-within .welcome-market-item[aria-hidden="true"]{display:none}
-.welcome-market:focus-within .welcome-market-link{white-space:normal}
-@keyframes welcome-market-scroll{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){
- .welcome-market-track{animation:none;transform:none;width:100%;min-width:0}
- .welcome-market-item{flex:0 0 100%;min-width:0;text-align:center}
- .welcome-market-item[aria-hidden="true"]{display:none}
- .welcome-market-link{white-space:normal}
-}
+.welcome-market{margin-top:12px;padding:10px 16px;background:var(--green);color:var(--cream);text-align:center}
+.welcome-market-link{font-size:clamp(16px,1.8vw,22px);font-weight:700;line-height:1.4}
 .welcome-book-cover{width:150px;height:auto}
 .welcome-options{flex:1;display:grid;grid-template-columns:1fr 1fr}
 .welcome-option{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:38px 24px 46px;text-decoration:none;position:relative;transition:filter .2s}
@@ -246,7 +232,11 @@ footer>.footer-copyright{
  .word-search-names{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;font-size:14px}
 }
 
-.game-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0}
+.game-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0}
+.game-links a{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:100px;padding:12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font-size:14px;line-height:1.3;text-decoration:none}
+.game-links a:hover{background:#edf5f6}
+.game-links span{font-size:12px;font-weight:400}
+@media(max-width:720px){.game-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .kids-home-link{text-align:center;margin:28px 0 0;padding:0 16px}
 

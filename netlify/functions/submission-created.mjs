@@ -2,9 +2,7 @@ const santaEmail = 'santa@theblessingbox.com';
 const adultEmailField = ['email', 'Adult’s email address', 254];
 const adultFields = [
   ['adult-full-name', 'Adult’s full name', 80],
-  adultEmailField,
-  ['adult-mailing-address', 'Adult’s mailing address', 2000],
-  ['adult-phone', 'Adult’s phone number', 30]
+  adultEmailField
 ];
 
 const kitFields = [
@@ -25,6 +23,13 @@ const forms = new Map([
   ['christmas-wish-from-santa', {
     subject: 'Blessing Box Experience Request from Santa',
     fields: kitFields
+  }],
+  ['blessing-box-experience', {
+    subject: 'Blessing Box Experience Request',
+    fields: [
+      ...kitFields,
+      ['blessing-box-source', 'Gift from', 30]
+    ]
   }],
   ['blessing-box-adventure', {
     subject: 'Blessing Box Adventure Request',
@@ -63,8 +68,17 @@ export default async function handleSubmission(request) {
     if (!value || value.length > limit) throw new Error(`Invalid field in ${formName}: ${field}`);
     rows.push([label, value]);
   }
+  if (['blessing-box-experience', 'christmas-wish-from-santa', 'blessing-box-for-others'].includes(formName)) {
+    const postalCode = typeof data['postal-code'] === 'string' ? data['postal-code'].trim() : '';
+    if (postalCode.length > 20) throw new Error(`Invalid postal code in ${formName}`);
+    if (postalCode) rows.push(['ZIP or postal code', postalCode]);
+  }
   if (data['experience-count'] && !/^[1-4]$/.test(data['experience-count'].trim())) {
     throw new Error(`Invalid kit quantity in ${formName}`);
+  }
+  if (formName === 'blessing-box-experience'
+      && !['Santa', 'Someone other than Santa'].includes(data['blessing-box-source'])) {
+    throw new Error('Invalid gift source');
   }
   if (formName === 'blessing-box-adventure' && !/^[1-4]$/.test(data['adventure-count'].trim())) {
     throw new Error('Invalid Adventure quantity');

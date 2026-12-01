@@ -15,7 +15,8 @@ for (const wishForm of document.querySelectorAll('.christmas-wish-form, form[nam
   const messageType = wishForm.name === 'christmas-wish' ? 'Christmas wish'
     : wishForm.name === 'reader-feedback' ? 'feedback' : 'request';
   const sourceChoices = wishForm.querySelectorAll('input[type="radio"][name="blessing-box-source"]');
-  if (sourceChoices.length) {
+  const requiresSourceRouting = sourceChoices.length && !wishForm.name;
+  if (requiresSourceRouting) {
     wishForm.addEventListener('submit', event => {
       event.preventDefault();
       if (!wishForm.reportValidity()) return;
@@ -27,7 +28,7 @@ for (const wishForm of document.querySelectorAll('.christmas-wish-form, form[nam
     });
   }
 
-  if (!sourceChoices.length) wishForm.addEventListener('submit', async event => {
+  if (!requiresSourceRouting) wishForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (submitButton.disabled || !wishForm.reportValidity()) return;
 

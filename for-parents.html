@@ -7,7 +7,7 @@
 <title>For Parents &amp; Other Adults | The Blessing Box</title>
 <link rel="stylesheet" href="styles.css?v=parents-shop-cards-6&amp;layout=wide-1">
 <script src="script.js?v=parents-events-1" defer></script>
-<script src="christmas-wish.js?v=request-quantity-1" defer></script>
+<script src="christmas-wish.js?v=experience-one-form-1" defer></script>
 </head>
 <body class="helpers-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -270,14 +270,20 @@
 <p><strong>$25 per kit, plus tax and shipping. Limit 4 per request.</strong></p>
 <p>Our first Christmas supply is limited. Submit a request and we’ll reply to confirm availability. You can also shop in person at one of our upcoming markets. <a href="#parents-events-heading">See upcoming events</a>.</p>
 <h4 id="parents-santa-heading">Request a Blessing Box Experience</h4>
-<form class="christmas-wish-form">
+<form class="christmas-wish-form" name="blessing-box-experience" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="blessing-box-experience">
+<p hidden><label>Leave this field empty <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label></p>
 <div class="wish-field"><label for="experience-quantity">How many Blessing Box Experiences do you want?</label><input id="experience-quantity" name="experience-count" type="number" min="1" max="4" step="1" inputmode="numeric" required></div>
+<div class="wish-field"><label for="experience-adult-name">Adult’s full name</label><input id="experience-adult-name" name="adult-full-name" type="text" maxlength="80" required></div>
+<div class="wish-field"><label for="experience-adult-email">Adult’s email address</label><input id="experience-adult-email" name="email" type="email" maxlength="254" required></div>
+<div class="wish-field"><label for="experience-postal-code">ZIP or postal code (optional, for a shipping estimate)</label><input id="experience-postal-code" name="postal-code" type="text" maxlength="20" autocomplete="postal-code"></div>
 <fieldset id="blessing-box-source" class="blessing-box-source" style="max-width:960px;margin:20px auto;text-align:left">
 <legend style="text-align:left">Who wants to give the child <em>The Blessing Box Experience</em>? (choose one)</legend>
 <label><input type="radio" name="blessing-box-source" value="Santa" required> Santa</label>
 <label><input type="radio" name="blessing-box-source" value="Someone other than Santa" required> Someone other than Santa</label>
-<button class="button green" type="submit">Continue</button>
 </fieldset>
+<p>We’ll email you to confirm availability and your total with tax and shipping.</p>
+<button class="button green" type="submit">Send my request</button>
 </form>
 </section>
 </div>
