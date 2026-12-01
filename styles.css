@@ -48,24 +48,7 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
  .welcome-option p{margin-bottom:18px}
 }
 
-.birth-year-picker{margin:0 0 30px;padding:22px;border:1px solid var(--line);border-radius:4px;background:var(--cream)}
-.birth-year-picker label{display:block;font:500 28px/1.2 'EB Garamond',Georgia,serif;margin-bottom:14px}
-.birth-year-picker select{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--green);border-radius:3px;background:var(--cream);color:var(--ink);font:inherit;cursor:pointer}
-.birth-year-picker select:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-.birth-year-picker p{font-size:11px;line-height:1.5;margin:12px 0 0}
-
 [hidden]{display:none!important}
-.birth-year-picker .birthday-confirmation{display:flex;align-items:flex-start;gap:10px;font:inherit;font-size:14px;margin:18px 0}
-.birthday-confirmation input{width:20px;height:20px;flex-shrink:0;accent-color:var(--green)}
-.birthday-confirmation input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.birth-year-picker .button,.birth-year-picker .age-kids-link{box-sizing:border-box!important;width:180px!important;min-width:180px!important;max-width:180px!important;height:48px!important;padding:10px 25px;margin-left:auto;margin-right:auto;display:flex!important;align-items:center;justify-content:center;font-size:12px;line-height:28px}
-.birth-year-picker .button[type="submit"]{margin-top:16px;cursor:pointer}
-.birth-year-picker .age-kids-link{margin-top:14px;text-align:center;text-underline-offset:4px}
-@media(min-width:1px){.birth-year-picker .button,.birth-year-picker .age-kids-link{width:180px!important;height:48px!important;display:flex!important}}
-.parents-entry>.text-link,
-.parents-entry>p:last-of-type{text-align:center}
-.parents-entry>p:last-of-type .button{display:inline-flex;margin-inline:auto}
-.age-kids-link{display:block;font-size:12px;margin-top:14px;text-underline-offset:4px}
 .helpers-page{min-height:100svh;display:flex;flex-direction:column}
 .helpers-message{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:55px 24px 75px;background:radial-gradient(ellipse at top,#e3f2f2,transparent 70%)}
 .helpers-star{font:100px/1 'EB Garamond',Georgia,serif;color:var(--red);margin-bottom:22px}
@@ -95,8 +78,6 @@ header{background:var(--green);color:var(--cream);max-width:none}header .wordmar
 
 .welcome-kids-picture{object-fit:contain;border-radius:5px}
 
-.parents-entry{max-width:960px;margin:auto;padding:45px 24px 65px}
-.parents-entry h1{font-size:clamp(40px,6vw,64px);margin-bottom:28px}
 
 .helpers-illustration{display:block;width:280px;max-width:100%;height:auto;margin-bottom:22px}
 
@@ -265,9 +246,6 @@ footer>.footer-copyright{
  .welcome-option h2{font-size:clamp(40px,14vw,50px)}
  .welcome-option p{font-size:13px}
  .welcome-picture{max-width:150px}
- .parents-entry{padding:30px 16px 45px}
- .birth-year-picker{padding:18px 14px}
- .birth-year-picker .button,.birth-year-picker .age-kids-link{width:min(180px,100%)!important}
  .blessing-box-source label{font-size:14px}
  .christmas-wish-form{padding-inline:4px}
  .christmas-wish-form button{width:100%;justify-content:center;text-align:center}

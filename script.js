@@ -27,41 +27,6 @@ if (ideaButton) ideaButton.addEventListener('click', () => {
   document.querySelector('#kindness-idea').textContent = ideas[ideaIndex];
 });
 
-// Keep the birth-year choices current, including after a new calendar year begins.
-const birthYear = document.querySelector('#birth-year');
-if (birthYear) {
-  const currentYear = new Date().getFullYear();
-  const yearOptions = document.createDocumentFragment();
-  for (let year = currentYear; year >= 1900; year -= 1) {
-    yearOptions.append(new Option(String(year), String(year)));
-  }
-  birthYear.querySelectorAll('option[value]:not([value=""])').forEach(option => option.remove());
-  birthYear.append(yearOptions);
-}
-
-const adultAgeCheck = document.querySelector('#adult-age-check');
-if (adultAgeCheck && birthYear) {
-  const birthdayConfirmation = document.querySelector('#birthday-confirmation');
-  const alreadyEighteen = document.querySelector('#already-eighteen');
-  const adultContent = document.querySelector('#adult-content');
-  birthYear.addEventListener('change', () => {
-    const needsBirthday = Number(birthYear.value) === new Date().getFullYear() - 18;
-    birthdayConfirmation.hidden = !needsBirthday;
-    alreadyEighteen.checked = false;
-    adultContent.hidden = true;
-  });
-  adultAgeCheck.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!adultAgeCheck.reportValidity()) return;
-    const ageThisYear = new Date().getFullYear() - Number(birthYear.value);
-    if (ageThisYear < 18 || (ageThisYear === 18 && !alreadyEighteen.checked)) {
-      window.location.assign('santas-big-helpers.html');
-      return;
-    }
-    window.location.assign('for-parents.html');
-  });
-}
-
 // Reveal the rest of the homepage when a visitor follows a section link.
 const siteContent = document.querySelector('#site-content');
 if (siteContent) {
@@ -142,7 +107,8 @@ if (kidsTabs) {
         '#parents-meet-author',
         '#parents-meet-illustrator',
         '#parents-faq',
-        '#parents-merch'
+        '#parents-merch',
+        '#parents-events'
       ];
       const inlineDestination = inlineBuyLinks[selectedTab?.hash];
       const destination = inlineDestination || parentsBuyLink;
